@@ -148,8 +148,10 @@ public class AuthService {
 
         try {
             if (mailWebhookUrl != null && !mailWebhookUrl.isBlank()) {
+                System.out.println("[MemoryVerse] Sending OTP via HTTPS email webhook.");
                 sendViaWebhook(user.getEmail(), subject, htmlContent);
             } else {
+                System.out.println("[MemoryVerse] EMAIL_WEBHOOK_URL not set; sending OTP via SMTP.");
                 MimeMessage mimeMessage = mailSender.createMimeMessage();
                 MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, "utf-8");
 
@@ -164,7 +166,7 @@ public class AuthService {
             }
             System.out.println("[MemoryVerse] OTP verification email sent successfully.");
         } catch (Exception e) {
-            System.err.println("[MemoryVerse] Email send failed (" + e.getClass().getSimpleName() + "). Check mail configuration.");
+            System.err.println("[MemoryVerse] Email send failed (" + e.getClass().getSimpleName() + "): " + e.getMessage());
             throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "Failed to send OTP email. Please check mail configuration.");
         }
     }
